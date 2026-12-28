@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>하망이의 무료 모바일 청첩장 만들기 가이드</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -478,9 +478,88 @@
             .template-card { padding: 14px; }
             pre { font-size: 12px; padding: 14px; }
         }
+            /* ===== 2탄(하망청첩장) 안내 ===== */
+        .v2 { --ink: #27324d; --ink2: #56617c; --heart: #cf5152; container-type: inline-size; background: linear-gradient(#fffdf9 28%, #e4ecf4 58%, #cadbef 88%); color: var(--ink); overflow: hidden; word-break: keep-all; letter-spacing: -.02em; }
+        .v2-in { max-width: 860px; margin: 0 auto; padding: 30px 24px 0; }
+        .v2 h2 { font-family: 'Noto Serif KR', 'AppleMyungjo', serif; font-weight: 400; font-size: clamp(26px, 8.9cqw, 36px); line-height: 1.35; letter-spacing: -.055em; margin: 8px 0 0; }
+        .v2-new { display: inline-block; background: #fffdf9; padding: 2px 11px; border: 1.5px solid var(--heart); border-radius: 14px; color: var(--heart); font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+        .v2 mark { color: inherit; background: linear-gradient(transparent 62%, #ffd3ca 62%, #ffd3ca 94%, transparent 94%); }
+        .v2-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 18px; }
+        .v2-go { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 20px; border-radius: 25px; background: var(--ink); color: #fffdf9; font-size: 16px; font-weight: 500; text-decoration: none; }
+        .v2-go:hover { background: #3a4868; }
+        .v2-stay { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+        .v2 a:focus-visible, .v2-bar:focus-visible { outline: 3px solid #27324d; outline-offset: 3px; }
+        .v2-designs { padding: 30px 0 12px; }
+        .v2-designs h3 { font-family: 'Noto Serif KR', 'AppleMyungjo', serif; font-weight: 400; font-size: 21px; line-height: 1.4; letter-spacing: -.055em; }
+        .v2-designs h3, .v2-designs p { padding: 0 max(24px, calc(50% - 406px)); }
+        .v2-designs p { font-size: 15px; line-height: 1.6; }
+        .v2-strip { overflow-x: auto; margin-top: 14px; scrollbar-width: none; }
+        .v2-strip::-webkit-scrollbar { display: none; }
+        .v2-strip a { display: flex; gap: 10px; width: max-content; padding: 2px max(24px, calc(50cqw - 406px)) 14px; }
+        .v2-strip img { display: block; width: 96px; height: 192px; border-radius: 8px; box-shadow: 0 2px 5px rgba(39,50,77,.1), 0 6px 14px rgba(39,50,77,.14); }
+        .v1-start { padding: 18px 20px; background: #f0f2f5; border-top: 1px solid rgba(39,50,77,.14); color: #444; font-size: 15px; font-weight: 500; text-align: center; }
+        .toc ol li.v2-stick { counter-increment: none; margin: 14px 0 22px; padding: 0; border: 0; }
+        .toc ol li.v2-stick a { position: relative; display: block; width: 100%; max-width: 330px; margin: 0 auto; padding: 16px 0 18px 18px; border: 5px solid #fffdf9; border-radius: 18px; background: #cadbef; color: #27324d; box-shadow: 0 1px 3px rgba(39,50,77,.22), 0 8px 18px rgba(39,50,77,.2); transform: rotate(-3deg); overflow: hidden; text-decoration: none; word-break: keep-all; }
+        .toc ol li.v2-stick a::before { content: none; }
+        .v2-stick .v2-new { --heart: #cf5152; font-size: 12px; padding: 1px 9px; }
+        .v2-stick strong { display: block; margin: 6px 0 8px; font-family: 'Noto Serif KR', 'AppleMyungjo', serif; font-weight: 400; font-size: 22px; line-height: 1.35; letter-spacing: -.055em; }
+        .v2-stick mark { color: inherit; background: linear-gradient(transparent 60%, #ffd3ca 60%, #ffd3ca 94%, transparent 94%); }
+        .v2-stick .v2-see { font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -.02em; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+        .v2-stick img { position: absolute; width: 66px; height: 132px; border-radius: 5px; box-shadow: 0 2px 8px rgba(39,50,77,.22); }
+        .v2-stick img:nth-of-type(1) { right: 52px; top: 30px; transform: rotate(-6deg); }
+        .v2-stick img:nth-of-type(2) { right: 8px; top: 18px; transform: rotate(7deg); }
+        @media (max-width: 374px) { .v2-stick img:nth-of-type(1) { display: none; } }
+        .v2-bar { position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 16px; background: #fffdf9; color: #27324d; border-bottom: 1px solid rgba(39,50,77,.14); font-size: 15px; letter-spacing: -.02em; text-decoration: none; transform: translateY(-101%); visibility: hidden; transition: transform .25s, visibility .25s; }
+        .v2-bar.on { transform: none; visibility: visible; }
+        .v2-bar b { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+        html { scroll-padding-top: 64px; }
+        @media (prefers-reduced-motion: reduce) { .v2-bar { transition: none; } }
+
+        /* 긴 주소가 폰 화면을 옆으로 밀지 않게 */
+        .step a, .step :not(pre) > code { overflow-wrap: anywhere; }
     </style>
 </head>
 <body>
+
+<!-- 2탄(하망청첩장) 안내 -->
+<section class="v2" id="v2" aria-label="청첩장 만들기 버전2 안내">
+    <div class="v2-in">
+        <div>
+            <p class="v2-new">26.12 NEW</p>
+            <h2><mark>완전 더 쉬워진</mark><br>버전2가 나왔어요</h2>
+            <div class="v2-act">
+                <a class="v2-go" href="https://www.instagram.com/reel/DhfksbtTVO6/" target="_blank" rel="noopener"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>버전2 릴스 보기</a>
+                <a class="v2-stay" href="#v1">버전1 계속 보기</a>
+            </div>
+        </div>
+    </div>
+    <div class="v2-designs">
+        <h3>디자인도 더 예뻐졌어요</h3>
+        <p>새로 만든 16가지 중에 골라요</p>
+        <div class="v2-strip">
+            <a href="https://www.instagram.com/reel/DhfksbtTVO6/" target="_blank" rel="noopener" aria-label="버전2 디자인 미리보기, 누르면 릴스로 이동">
+                <img src="v2/popup.webp" alt="" width="288" height="576">
+                <img src="v2/blue.webp" alt="" width="288" height="576">
+                <img src="v2/movie.webp" alt="" width="288" height="576">
+                <img src="v2/lace.webp" alt="" width="288" height="576">
+                <img src="v2/garden.webp" alt="" width="288" height="576">
+                <img src="v2/dear.webp" alt="" width="288" height="576">
+                <img src="v2/snow.webp" alt="" width="288" height="576">
+                <img src="v2/bloom.webp" alt="" width="288" height="576">
+                <img src="v2/look.webp" alt="" width="288" height="576">
+                <img src="v2/ginkgo.webp" alt="" width="288" height="576">
+                <img src="v2/petal.webp" alt="" width="288" height="576">
+                <img src="v2/gold.webp" alt="" width="288" height="576">
+                <img src="v2/letter.webp" alt="" width="288" height="576">
+                <img src="v2/hand.webp" alt="" width="288" height="576">
+                <img src="v2/simple.webp" alt="" width="288" height="576">
+                <img src="v2/forever.webp" alt="" width="288" height="576">
+            </a>
+        </div>
+    </div>
+</section>
+<p class="v1-start" id="v1">여기부터 버전1 가이드예요</p>
+<a class="v2-bar" id="v2bar" href="https://www.instagram.com/reel/DhfksbtTVO6/" target="_blank" rel="noopener"><span>완전 더 쉬워진 버전2가 나왔어요</span><b>릴스 보기</b></a>
 
 <header class="header">
     <div class="header-particles"></div>
@@ -502,6 +581,7 @@
             <li><a href="#step4">내 사진 준비하기</a></li>
             <li><a href="#step5">GitHub에 레포지토리 만들기</a></li>
             <li><a href="#step6">파일 올리기</a></li>
+            <li class="v2-stick"><a href="https://www.instagram.com/reel/DhfksbtTVO6/" target="_blank" rel="noopener"><span class="v2-new">26.12 NEW</span><strong><mark>2단계</mark>로<br>끝나는 버전2</strong><span class="v2-see">보러가기</span><img src="v2/movie.webp" alt="" width="288" height="576"><img src="v2/popup.webp" alt="" width="288" height="576"></a></li>
             <li><a href="#step7">웹페이지 배포하기 (GitHub Pages)</a></li>
             <li><a href="#step8">완성! 확인하고 공유하기</a></li>
             <li><a href="#step9">수정이 필요할 때</a></li>
@@ -1199,5 +1279,11 @@ document.querySelectorAll('.step').forEach(el => observer.observe(el));
 })();
 </script>
 
+<script>
+    // 2탄 안내가 화면에서 사라지면 얇은 띠로 계속 안내
+    new IntersectionObserver(function (e) {
+        document.getElementById('v2bar').classList.toggle('on', !e[0].isIntersecting);
+    }).observe(document.getElementById('v2'));
+</script>
 </body>
 </html>
